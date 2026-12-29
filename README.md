@@ -1,31 +1,48 @@
-# Sistema de Gerenciamento de Emergências
+# estudos/ufms/estrutura_de_dados/gestao_emergencias — Gestão de Emergências
 
-> Este repositório contém um sistema que realiza (i) a priorização de pacientes conforme o nível de urgência, além de realizar (ii) a busca do histórico do paciente conforme necessário. 
+> Trabalho de Estrutura de Dados (UFMS): gerenciamento de emergências em C, com relatório de complexidade.
 
-Uma maneira de implementar um sistema para solucionar o problema de gerenciamento de emergências do hospital se baseia em duas principais ideias:
+**Status:** `pausado` (trabalho acadêmico concluído) · **Domínio/cliente:** acadêmico (UFMS, Estrutura de Dados) · **Herança:** submódulo de `estudos`
 
-- **Chamadas de emergência:** uma lista de prioridades é usada para gerenciar as chamadas de emergência, onde cada chamada é classificada de acordo com o nível de gravidade. 
+## O que é / Para que serve
 
-> A **gravidade** é atribuída como um valor numérico: quanto maior o número, maior a gravidade. 
+Implementação em C de um sistema de gestão de emergências (exercício da disciplina de Estrutura de Dados). Inclui código-fonte, PDF de relatório de complexidade e planilha de acompanhamento.
 
-Assim, o sistema precisa sempre atender primeiro as chamadas mais críticas. Ou seja, as chamadas de emergência são armazenadas na lista de prioridades e a operação principal é a *inserção* de novas chamadas e a *extração* do paciente mais urgente.
+## Features e status
 
-- **Registros médicos:** uma tabela de dispersão é usada para armazenar os registros médicos dos pacientes, permitindo uma busca rápida pelo seu histórico, onde a chave é o número de identificação do paciente, mais outras informações como nome e enfermidade.
+- [x] Implementação em C (`gerenciamento.c`)
+- [x] Relatório de complexidade (`relatorio_complexidade.pdf`) e planilha de horas (`avaliacao_horas.xlsx`)
+- [~] Binário compilado `gerenciamento.out` está versionado (artefato de build)
 
-## Fluxo do sistema
+## Stack
 
-1. Um paciente faz uma chamada de emergência.
-2. A gravidade da emergência é avaliada e inserida na lista de prioridades.
-3. O sistema prioriza o atendimento de acordo com a gravidade, sempre atendendo o caso mais urgente.
+- C (compilador `gcc`/`clang`)
 
+## Como instalar e executar (Docker)
 
-## Como executar?
+Este projeto não usa Docker.
 
-1. Compile `gerenciamento.cpp` com o comando, verificando também se houve algum tipo de vazamento.
-
-```bash
-$ valgrind --leak-check=full --show-reachable=yes --track-fds=yes ./programa gerenciamento.cpp
+```sh
+# compilar e executar (macOS/Linux com gcc ou clang)
+gcc -Wall -Wextra -O2 gerenciamento.c -o gerenciamento
+./gerenciamento
 ```
 
-2. Execute o programa com: `./programa`
+## Estrutura do repo
 
+```text
+gestao_emergencias/
+├── gerenciamento.c
+├── gerenciamento.out            # ⚠️ binário versionado
+├── relatorio_complexidade.pdf
+├── avaliacao_horas.xlsx
+└── README.md
+```
+
+## Pendências / próximos passos
+
+- [ ] Remover binário `*.out` do versionamento e adicionar `.gitignore` para artefatos de compilação.
+
+## Links
+
+- Repositório: https://github.com/budkee/gestao_emergencias
